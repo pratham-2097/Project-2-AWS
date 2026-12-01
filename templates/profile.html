@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Your information{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Hello, {{ user.firstname }}</h1>
+  <p class="muted">Here is the information stored for <strong>{{ user.username }}</strong>.</p>
+  <dl class="details">
+    <dt>Username</dt><dd>{{ user.username }}</dd>
+    <dt>First name</dt><dd>{{ user.firstname }}</dd>
+    <dt>Last name</dt><dd>{{ user.lastname }}</dd>
+    <dt>Email</dt><dd>{{ user.email }}</dd>
+    <dt>Address</dt><dd>{{ user.address }}</dd>
+  </dl>
+  <h2>Uploaded file</h2>
+  {% if user.filename %}
+    <div class="file-box">
+      <div>
+        <div class="file-name">{{ original }}</div>
+        <div class="muted">Word count</div>
+        <div class="count" id="word-count">{{ user.word_count }}</div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="{{ url_for('download') }}">Download file</a>
+        <a class="btn btn-ghost" href="{{ url_for('download_wordcount') }}">Download word count</a>
+      </div>
+    </div>
+  {% else %}
+    <p class="muted">No file was uploaded with this account.</p>
+  {% endif %}
+  <p class="switch"><a href="{{ url_for('logout') }}">Log out</a></p>
+</section>
+{% endblock %}

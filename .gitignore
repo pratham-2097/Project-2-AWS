@@ -1,0 +1,6 @@
+users.db
+uploads/*
+!uploads/.gitkeep
+secret_key
+__pycache__/
+*.pyc

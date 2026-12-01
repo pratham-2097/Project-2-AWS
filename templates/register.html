@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Create an account</h1>
+  <p class="muted">Fill in your details and attach your text file.</p>
+  <form method="post" action="{{ url_for('register') }}" enctype="multipart/form-data">
+    <h2>Account</h2>
+    <div class="grid">
+      <label>Username
+        <input type="text" name="username" value="{{ form.get('username', '') }}" required autocomplete="username">
+      </label>
+      <label>Password
+        <input type="password" name="password" required autocomplete="new-password">
+      </label>
+    </div>
+    <h2>Your details</h2>
+    <div class="grid">
+      <label>First name
+        <input type="text" name="firstname" value="{{ form.get('firstname', '') }}" required>
+      </label>
+      <label>Last name
+        <input type="text" name="lastname" value="{{ form.get('lastname', '') }}" required>
+      </label>
+    </div>
+    <label>Email
+      <input type="email" name="email" value="{{ form.get('email', '') }}" required>
+    </label>
+    <label>Address
+      <textarea name="address" rows="2" required>{{ form.get('address', '') }}</textarea>
+    </label>
+    <h2>File upload</h2>
+    <label class="file">Upload text file (e.g. Limerick (1).txt)
+      <input type="file" name="file" accept=".txt,text/plain">
+    </label>
+    <button type="submit" class="btn">Register</button>
+  </form>
+  <p class="switch">Already registered? <a href="{{ url_for('login') }}">Log in</a></p>
+</section>
+{% endblock %}
