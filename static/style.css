@@ -44,5 +44,4 @@ form .btn { width: 100%; margin-top: 8px; }
 .file-name { font-weight: 600; margin-bottom: 6px; }
 .count { font-size: 2rem; font-weight: 700; line-height: 1.1; }
 .actions { display: flex; gap: 10px; flex-wrap: wrap; }
-.footer { text-align: center; color: var(--muted); font-size: 0.8rem; padding: 24px; }
 @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .card { padding: 22px; } .details { grid-template-columns: 1fr; } .details dt { border-bottom: 0; padding-bottom: 0; } }

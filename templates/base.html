@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}User Portal{% endblock %} · CS5165 Project 2</title>
+  <title>{% block title %}User Portal{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -12,7 +12,6 @@
       <a class="brand" href="{{ url_for('index') }}">User Portal</a>
       <nav>
         {% if session.get('user_id') %}
-          <a href="{{ url_for('profile') }}">My info</a>
           <a href="{{ url_for('logout') }}">Log out</a>
         {% else %}
           <a href="{{ url_for('register') }}">Register</a>
@@ -29,6 +28,5 @@
     {% endwith %}
     {% block content %}{% endblock %}
   </main>
-  <footer class="footer">CS5165 Cloud Computing · Project 2 · Flask on AWS EC2</footer>
 </body>
 </html>
